@@ -1,0 +1,23 @@
+#+title:  Improvements for Exemplify-ERT
+#+author: flandrew
+
+* TODO All
+
+** TODO It would be good to add an ERT→Exemplify-ERT converter
+I mean something that received as input regular ERT tests (with its shoulds and should-nots) and gave as output =exemplify-ert= sexps that could be converted back into the input.
+
+With that, those who already have ERT tests written could migrate and start dealing with them in Exemplify-ERT's format. They would also be almost ready to export to a README with [[https://flandrew.srht.site/listful/software.html][OrgReadme-fy]] after some manual formatting and aligning (if that is not done by the converter). Many of the current libraries out there could have a ton of already-written tests turned into README examples overnight.
+
+I believe, however, that ERT has more testing options than it's covered by this package.
+I see two solutions to this:
+
+1) Leave those as they are, in regular ERT format, and mix them with =exemplify-ert= sexps, or
+
+2) Translate those other syntaxes as well so that they fit as =exemplify-ert= sexps.
+
+
+The first is immediate. The second would be nicer.
+
+I believe this would be a useful feature to have.
+
+If you want to work on that or have ideas on how it could be done, let me know.

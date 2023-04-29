@@ -1,0 +1,5 @@
+;; SPDX-FileCopyrightText:  © Free Software Foundation, Inc.
+;; SPDX-License-Identifier: GPL-3.0-or-later
+
+This file excludes the current directory from load-path.
+See (info "(elisp) Library Search").
