@@ -5,9 +5,7 @@
 
 code=$(cat <<EOF
 
-  (require 'lisp-mnt)
   (require 'orgreadme-fy)
-  (require 'ox)
   (message "Current directory is: %s" default-directory)
   (ormfy-make-new-readme "readme-template.org")
 
