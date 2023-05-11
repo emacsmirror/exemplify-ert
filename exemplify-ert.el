@@ -80,7 +80,7 @@
 (require 's)
 (require 'ert)
 (require 'dash)
-(require 'lisp-mnt)
+(require 'lisp-mnt) ; ‘lm-summary’, ‘lm-version’
 
 
 ;;;; Custom options and variables
