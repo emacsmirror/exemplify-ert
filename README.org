@@ -4,31 +4,114 @@
 
 * Overview
 
-Exemplify-ERT helps you write regression tests that double as clean-looking examples. Features:
+Exemplify-ERT helps you write clean-looking examples that double as regression tests. Features:
 
-- Write your tests as clean-looking equalities that don't have the noise of =shoulds= and =should-nots= — but still uses ERT in the background.
+1. Write your tests as clean-looking equalities that don't have the noise of =shoulds= and =should-nots= — but still use ERT in the background.
 
-- If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
-  #+BEGIN_SRC emacs-lisp
-  '((   => . equal    )   ; regular equality
-    (   ~> . approx=  )   ; equality for floats
-    (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
-    ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
-    ( H==> . h==      )   ; equality for hash tables       │  by the same
-    (  H=> . h=       )   ; equality for hash tables       │  author. They
-    ( H_=> . h_=      )   ; equality for hash tables       │  allow you to
-    ( H~=> . h~=      )   ; equality for hash tables       │  compare objs
-    (  O=> . h-orgtbl=)   ; equality for org table strings │  with same kv
-    (  A=> . h-alist= )   ; equality for association lists │  pairs.
-    (  P=> . h-plist= )   ; equality for property lists    │
-    (  L=> . h-lol=   )   ; equality for lists of lists    │
-    (  T=> . h-tsv=   )   ; equality for TSVs              │
-    (  C=> . h-csv=   )   ; equality for CSVs              │
-    (  S=> . h-ssv=   )   ; equality for SSVs              │
-    (  J=> . h-json=  ))  ; equality for JSONs             │
-  #+END_SRC
+   So instead of this:
+   #+BEGIN_SRC emacs-lisp
+   (ert-deftest + ()
+     (should (equal (+ 21 21) 42))
+     (should (equal (+ 30 12) 42))
+     (should-error (eval '(+ "4" 2) nil)
+                   :type 'error))
 
-- The format is compatible to be used by OrgReadme-fy to export your tests/examples into a nicely-formatted =README.org=.
+   (ert-deftest car ()
+     (should (equal (car '(:a 1)) :a))
+     (should-error (eval '(car) nil)
+                   :type 'wrong-number-of-arguments))
+   #+END_SRC
+
+   you simply write this:
+   #+BEGIN_SRC emacs-lisp
+   (exemplify-ert +
+     (+ 21 21)  => 42
+     (+ 30 12)  => 42
+     (+ "4" 2) !!> error)
+
+   (exemplify-ert car
+     (car '(:a 1)) => :a
+     (car) !!> wrong-number-of-arguments)
+   #+END_SRC
+
+   So:
+   - Easier to write tests.
+   - Easier to read and understand tests at a glance.
+   - Tests easily exportable as they are to be shown as usage examples.
+
+2. If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
+   #+BEGIN_SRC emacs-lisp
+   '((   => . equal    )   ; regular equality
+     (   ~> . approx=  )   ; equality for floats
+     (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
+     ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
+     ( H==> . h==      )   ; equality for hash tables       │  by the same
+     (  H=> . h=       )   ; equality for hash tables       │  author. They
+     ( H_=> . h_=      )   ; equality for hash tables       │  allow you to
+     ( H~=> . h~=      )   ; equality for hash tables       │  compare objs
+     (  O=> . h-orgtbl=)   ; equality for org table strings │  with same kv
+     (  A=> . h-alist= )   ; equality for association lists │  pairs.
+     (  P=> . h-plist= )   ; equality for property lists    │
+     (  L=> . h-lol=   )   ; equality for lists of lists    │
+     (  T=> . h-tsv=   )   ; equality for TSVs              │
+     (  C=> . h-csv=   )   ; equality for CSVs              │
+     (  S=> . h-ssv=   )   ; equality for SSVs              │
+     (  J=> . h-json=  ))  ; equality for JSONs             │
+   #+END_SRC
+
+   So for example, you can write this:
+   #+BEGIN_SRC emacs-lisp
+   (exemplify-ert are-these-plists-equivalent-p
+     '(:a 1 :b (:c 3))  P=>  '(:b (:c 3) :a 1)
+     '(:a 1 :b 2)       P=>  '(:b 2 :a 1)
+     '(:a 1 :b 2)       P=>  '(:b 2 :a 1 :a 4))
+   #+END_SRC
+
+   which behind the scenes expands to this:
+   #+BEGIN_SRC emacs-lisp
+   (ert-deftest are-these-plists-equivalent-p nil
+     (should (h-plist= '(:a 1 :b (:c 3))
+                       '(:b (:c 3) :a 1)))
+     (should (h-plist= '(:a 1 :b 2)
+                       '(:b 2 :a 1)))
+     (should (h-plist= '(:a 1 :b 2)
+                       '(:b 2 :a 1 :a 4))))
+   #+END_SRC
+
+   where =h-plist== is a function from [[https://flandrew.srht.site/listful/embracing-emacs-lisp-hash-tables-introducing-xht.html][xht]] that tests the equivalence of plists.
+
+   Because, you see:
+   #+BEGIN_SRC emacs-lisp
+   (plist-get '(:a 1 :b 2)      :a) => 1
+   (plist-get '(:b 2 :a 1 :a 4) :a) => 1
+
+   (plist-get '(:a 1 :b 2)      :b) => 2
+   (plist-get '(:b 2 :a 1 :a 4) :b) => 2
+   #+END_SRC
+
+3. The format is compatible to be used by [[https://flandrew.srht.site/listful/sw-emacs-orgreadme-fy.html][OrgReadme-fy]] to export your tests/examples into a nicely-formatted =README.org=. Like this:
+
+   #+BEGIN_SRC org
+   ,#+name: examples-+
+   ,#+begin_src emacs-lisp
+    (+ 21 21)  => 42
+    (+ 30 12)  => 42
+    (+ "4" 2) !!> error
+   ,#+end_src
+
+   ,#+name: examples-car
+   ,#+begin_src emacs-lisp
+    (car '(:a 1)) => :a
+    (car) !!> wrong-number-of-arguments
+   ,#+end_src
+
+   ,#+name: examples-h-plist=
+   ,#+begin_src emacs-lisp
+    '(:a 1 :b (:c 3)) P=> '(:b (:c 3) :a 1)
+    '(:a 1 :b 2)      P=> '(:b 2 :a 1)
+    '(:a 1 :b 2)      P=> '(:b 2 :a 1 :a 4)
+   ,#+end_src
+   #+END_SRC
 
 ** Is Exemplify-ERT for you?
 
