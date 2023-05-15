@@ -1,4 +1,4 @@
-;;; exemplify-ert.el --- Clean examples and ERT declarations rolled into one -*- lexical-binding: t -*-
+;;; exemplify-ert.el --- Clean examples that double as ERT declarations -*- lexical-binding: t -*-
 
 ;; SPDX-FileCopyrightText:  © flandrew <https://keyoxide.org/191F5B3E212EF1E515C19918AF32B9A5C1CCCB2D>
 ;; SPDX-License-Identifier: GPL-3.0-or-later
