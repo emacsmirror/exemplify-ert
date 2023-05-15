@@ -1,6 +1,6 @@
 
 
-# Exemplify-ERT — Clean examples and ERT declarations rolled into one
+# Exemplify-ERT — Clean examples that double as ERT declarations
 
 [Read Exemplify-ERT's README here](https://flandrew.srht.site/listful/sw-emacs-exemplify-ert.html).
 
