@@ -78,6 +78,7 @@
 
 (require 'f)
 (require 's)
+(require 'rx)
 (require 'ert)
 (require 'dash)
 (require 'lisp-mnt) ; ‘lm-summary’, ‘lm-version’
