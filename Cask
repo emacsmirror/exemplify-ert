@@ -7,7 +7,6 @@
 (depends-on "s")
 (depends-on "ert")
 (depends-on "dash")
-(depends-on "lisp-mnt")
 
 (development
  (depends-on "f")
