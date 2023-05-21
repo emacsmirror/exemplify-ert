@@ -9,7 +9,7 @@
 ;; Version:           0.5.3
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          maint, tools, lisp
-;; Package-Requires:  ((emacs "25.1") (dash "2.14") (f "0.20") (s "1.12"))
+;; Package-Requires:  ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
 ;;---------------------------------------------------------------------------
 
 ;; This file is part of Exemplify-ERT, which is NOT part of GNU Emacs.
