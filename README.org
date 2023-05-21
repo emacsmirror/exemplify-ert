@@ -3,6 +3,9 @@
 #+toc: headlines t
 
 * Overview
+:PROPERTIES:
+:custom_id:          overview
+:END:
 
 Exemplify-ERT helps you write clean-looking examples that double as regression tests. Features:
 
@@ -114,6 +117,9 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
    #+END_SRC
 
 ** Is Exemplify-ERT for you?
+:PROPERTIES:
+:custom_id:          is-exemplify-ert-for-you
+:END:
 
 More so in proportion to how many of the following questions you can answer ‘yes’ to:
 
@@ -126,6 +132,9 @@ More so in proportion to how many of the following questions you can answer ‘y
 - Does the way that the examples are represented in =xht='s =README.org= please you?
 
 * Background
+:PROPERTIES:
+:custom_id:          background
+:END:
 
 The idea for this package came from seeing how clean Dash's ERT tests looked, then understanding what was going on by looking at =dev/dash-defs.el=. I saw that all the functions' descriptions and examples in Dash's =README.md= were being automatically generated from =dash.el= and =dev/examples.el=.
 
@@ -142,6 +151,9 @@ I realized that dash-defs.el was doing two different things that were closely re
 To build on and further develop these ideas, I wrote two packages: *Exemplify-ERT* and *OrgReadme-fy*.
 
 ** Exemplify-ERT and OrgReadme-fy
+:PROPERTIES:
+:custom_id:          exemplify-ert-and-orgreadme-fy
+:END:
 
 These two packages are independent from, but complementary to, each other:
 
@@ -170,22 +182,37 @@ Expanding the above a bit:
   - You write there as well the contents of all other headings that you want to include in your README — everything that doesn't seem fit to be in the elisp file (as is the case of the =Overview= and =Background= headings you're reading right now).
 
 ** Differences from Dash's implementation
+:PROPERTIES:
+:custom_id:          differences-from-dash-s-implementation
+:END:
 
 In Exemplify-ERT some things are different.
 
 *** Documentation structure and contents happens in the main library file, not in examples.el
+:PROPERTIES:
+:custom_id:          documentation-structure-and-contents-happens-in-the-main-library-file-not-in-examples-dot-el
+:END:
 
 I decided to rename the macro =defexamples= to =exemplify-ert= and leave them at top level in examples.el after removing =def-example-groups=. See OrgReadme-fy's README for a longer explanation why.
 
 *** Flexibility for adding your own equality operators
+:PROPERTIES:
+:custom_id:          flexibility-for-adding-your-own-equality-operators
+:END:
 
 You'll probably do fine with just =equal= or any of those in the =exemplify-ert-ops-default= alist shown above. But if you need more, just =setq= your =(equality-symbol . equality-function)= in your examples.el and you're done.
 
 *** An examples.el template
+:PROPERTIES:
+:custom_id:          an-examples-dot-el-template
+:END:
 
 Just launch =M-x exemplify-ert-make-new= and you don't have to start from scratch, nor fiddle with adapting dash-defs.el. Your examples.el will be created from a template, with some instructions and examples already there.
 
 ** Other than that, the format is the same
+:PROPERTIES:
+:custom_id:          other-than-that-the-format-is-the-same
+:END:
 
 Here's how it looks like, if you haven't seen it:
 
@@ -201,6 +228,9 @@ Here's how it looks like, if you haven't seen it:
 So the above exemplifies the use of =-uniq= to the reader /and/ are ERT tests.
 
 * Installation
+:PROPERTIES:
+:custom_id:          installation
+:END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
 
@@ -221,6 +251,9 @@ Alternatively, if you don’t have ‘use-package’:
 #+end_src
 
 * Functions and commands
+:PROPERTIES:
+:custom_id:          functions-and-commands
+:END:
 
 Here's an overview of this package's functions that are likely to be of your interest:
 
@@ -300,10 +333,16 @@ Exemplify-Ert-Fontify mode is enabled in all buffers where
 See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on Exemplify-Ert-Fontify mode.
 
 * Contributing
+:PROPERTIES:
+:custom_id:          contributing
+:END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
 
 * License
+:PROPERTIES:
+:custom_id:          license
+:END:
 
 This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].
 
