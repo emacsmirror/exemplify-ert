@@ -6,7 +6,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2022-03-31
-;; Version:           0.5.3
+;; Version:           0.5.4
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          maint, tools, lisp
 ;; Package-Requires:  ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
