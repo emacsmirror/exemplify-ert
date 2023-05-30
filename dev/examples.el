@@ -62,8 +62,8 @@
   (exemplify-ert-example->test  '((-reduce #'+ '(1 2 3 4 5 6)) => 21))
   => '(should (equal (-reduce #'+ '(1 2 3 4 5 6)) 21)))
 
-(exemplify-ert approx=
-  (approx= 3 3) => t)
+(exemplify-ert exemplify-ert-approx=
+  (exemplify-ert-approx= 3 3) => t)
 
 
 ;;;; Wrapping up
