@@ -45,7 +45,6 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
 2. If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
    #+BEGIN_SRC emacs-lisp
    '((   => . equal    )   ; regular equality
-     (   ~> . approx=  )   ; equality for floats
      (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
      ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
      ( H==> . h==      )   ; equality for hash tables       │  by the same
@@ -59,7 +58,8 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
      (  T=> . h-tsv=   )   ; equality for TSVs              │
      (  C=> . h-csv=   )   ; equality for CSVs              │
      (  S=> . h-ssv=   )   ; equality for SSVs              │
-     (  J=> . h-json=  ))  ; equality for JSONs             │
+     (  J=> . h-json=  )   ; equality for JSONs             │
+     (   ~> . exemplify-ert-approx=)) ; equality for floats
    #+END_SRC
 
    So for example, you can write this:

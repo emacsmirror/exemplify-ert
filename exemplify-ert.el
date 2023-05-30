@@ -121,7 +121,6 @@ It will be stored under ‘exemplify-ert-dev-subdir’."
 
 (defconst exemplify-ert-ops-default
   '((   => . equal    )   ; regular equality
-    (   ~> . approx=  )   ; equality for floats
     (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
     ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
     ( H==> . h==      )   ; equality for hash tables       │  by the same
@@ -135,7 +134,8 @@ It will be stored under ‘exemplify-ert-dev-subdir’."
     (  T=> . h-tsv=   )   ; equality for TSVs              │
     (  C=> . h-csv=   )   ; equality for CSVs              │
     (  S=> . h-ssv=   )   ; equality for SSVs              │
-    (  J=> . h-json=  ))  ; equality for JSONs             │
+    (  J=> . h-json=  )   ; equality for JSONs             │
+    (   ~> . exemplify-ert-approx=)) ; equality for floats
   "An alist of equality operators that can be used for your examples.
 
 To use any of these starting with 'h-' you'll need to (require 'xht) in your
@@ -172,7 +172,7 @@ accomplish the above already, so you probably don't need these two
 new equalities.)")
 
 (defvar exemplify-ert-epsilon 1e-15
-  "Epsilon used in ‘approx=’.")
+  "Epsilon used in ‘exemplify-ert-approx=’.")
 
 ;; See also:
 ;; ‘exemplify-ert-fontlock-add-equality-operators’,
@@ -243,7 +243,7 @@ in addition to, running them interactively."
 ;;;; Functions
 ;;;;; Equality-defining functions
 
-(defun approx= (u v)
+(defun exemplify-ert-approx= (u v)
   "Like ‘=’, but compares floats U and V within ‘exemplify-ert-epsilon’.
 This allows approximate comparison of floats to work around
 differences in implementation between systems. Used in place of

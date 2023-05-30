@@ -47,22 +47,22 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
 
 2. If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
    #+begin_src emacs-lisp
-     '((   => . equal    )   ; regular equality
-       (   ~> . approx=  )   ; equality for floats
-       (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
-       ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
-       ( H==> . h==      )   ; equality for hash tables       │  by the same
-       (  H=> . h=       )   ; equality for hash tables       │  author. They
-       ( H_=> . h_=      )   ; equality for hash tables       │  allow you to
-       ( H~=> . h~=      )   ; equality for hash tables       │  compare objs
-       (  O=> . h-orgtbl=)   ; equality for org table strings │  with same kv
-       (  A=> . h-alist= )   ; equality for association lists │  pairs.
-       (  P=> . h-plist= )   ; equality for property lists    │
-       (  L=> . h-lol=   )   ; equality for lists of lists    │
-       (  T=> . h-tsv=   )   ; equality for TSVs              │
-       (  C=> . h-csv=   )   ; equality for CSVs              │
-       (  S=> . h-ssv=   )   ; equality for SSVs              │
-       (  J=> . h-json=  ))  ; equality for JSONs             │
+   '((   => . equal    )   ; regular equality
+     (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
+     ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
+     ( H==> . h==      )   ; equality for hash tables       │  by the same
+     (  H=> . h=       )   ; equality for hash tables       │  author. They
+     ( H_=> . h_=      )   ; equality for hash tables       │  allow you to
+     ( H~=> . h~=      )   ; equality for hash tables       │  compare objs
+     (  O=> . h-orgtbl=)   ; equality for org table strings │  with same kv
+     (  A=> . h-alist= )   ; equality for association lists │  pairs.
+     (  P=> . h-plist= )   ; equality for property lists    │
+     (  L=> . h-lol=   )   ; equality for lists of lists    │
+     (  T=> . h-tsv=   )   ; equality for TSVs              │
+     (  C=> . h-csv=   )   ; equality for CSVs              │
+     (  S=> . h-ssv=   )   ; equality for SSVs              │
+     (  J=> . h-json=  )   ; equality for JSONs             │
+     (   ~> . exemplify-ert-approx=)) ; equality for floats
    #+end_src
 
    So for example, you can write this:
