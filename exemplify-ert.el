@@ -81,31 +81,33 @@
 (require 'rx)
 (require 'ert)
 (require 'dash)
-(require 'lisp-mnt) ; ‘lm-summary’, ‘lm-version’
+(require 'lisp-mnt) ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
 
 
-;;;; Custom options and variables
+;;;; Package metadata
+
+(defconst exemplify-ert--name "Exemplify-ERT")
+
+(defconst exemplify-ert--dot-el
+  (format "%s.el" (file-name-sans-extension (eval-and-compile
+                                              (or load-file-name
+                                                  buffer-file-name)))))
+(defconst exemplify-ert--readme-org
+  (expand-file-name "README.org" (file-name-directory exemplify-ert--dot-el)))
+
+(defconst exemplify-ert--summary  (lm-summary  exemplify-ert--dot-el))
+(defconst exemplify-ert--version  (lm-version  exemplify-ert--dot-el))
+(defconst exemplify-ert--homepage (lm-homepage exemplify-ert--dot-el))
+
+
+;;;; Customizable variables
 
 (defgroup exemplify-ert nil
-  (eval-when-compile
-    (lm-summary (or load-file-name buffer-file-name)))
-  :group 'tools
-  :group 'maint
+  (format "%s." exemplify-ert--summary)
+  :group 'convenience
   :link  '(emacs-library-link :tag "Lisp file" "exemplify-ert.el")
-  :link  `(file-link :tag "README.org"
-                     ,(expand-file-name "README.org"
-                                        (file-name-directory
-                                         (or load-file-name
-                                             buffer-file-name))))
-  :link  `(url-link  :tag "Homepage"
-                     ,(format "%s-%s.html"
-                              "https://flandrew.srht.site/listful/sw-emacs"
-                              "exemplify-ert")))
-
-(defconst exemplify-ert-version
-  (eval-when-compile
-    (lm-version (or load-file-name buffer-file-name)))
-  "This version of Exemplify-ERT.")
+  :link  `(file-link :tag "README.org" ,exemplify-ert--readme-org)
+  :link  `(url-link  :tag "Homepage"   ,exemplify-ert--homepage))
 
 (defcustom exemplify-ert-dev-subdir "dev"
   "Subdirectory that will have your examples file.
@@ -118,6 +120,15 @@ The examples file's name is defined by ‘exemplify-ert-examples-filename’."
 It will be stored under ‘exemplify-ert-dev-subdir’."
   :type  'string
   :group 'exemplify-ert)
+
+;; See also, under Minor mode:
+;; ‘exemplify-ert-fontlock-add-equality-operators’,
+;; ‘exemplify-ert-fontlock-add-exemplify-ert-macros’,
+;; ‘exemplify-ert-fontify-mode-lighter’.
+;; ‘exemplify-ert-enable-fontlock’
+
+
+;;;; Other variables
 
 (defconst exemplify-ert-ops-default
   '((   => . equal    )   ; regular equality
@@ -173,11 +184,6 @@ new equalities.)")
 
 (defvar exemplify-ert-epsilon 1e-15
   "Epsilon used in ‘exemplify-ert-approx=’.")
-
-;; See also:
-;; ‘exemplify-ert-fontlock-add-equality-operators’,
-;; ‘exemplify-ert-fontlock-add-exemplify-ert-macros’,
-;; ‘exemplify-ert-fontify-mode-lighter’.
 
 
 ;;;; Commands
