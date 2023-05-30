@@ -6,7 +6,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2022-03-31
-;; Version:           0.5.4
+;; Version:           0.6-git
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          maint, tools, lisp
 ;; Package-Requires:  ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
@@ -186,66 +186,6 @@ new equalities.)")
   "Epsilon used in ‘exemplify-ert-approx=’.")
 
 
-;;;; Commands
-
-;;;###autoload
-(defun exemplify-ert-make-new ()
-  "Create an 'examples/tests' file for your new project.
-Run it interactively and confirm filename and directory.
-\(If in doubt, go with ./dev/examples.el as suggested.)
-
-It will also write (if not yet existent) run-tests.sh. You can use
-it to run the tests from the terminal in batch mode instead of, or
-in addition to, running them interactively."
-  (interactive)
-  (let* ((this  (exemplify-ert-libname->libfile 'exemplify-ert))
-         (tmpl  (->> this  f-parent  (f-expand "templates/examples")))
-         (rnts  (->> this  f-parent  (f-expand "templates/run-tests")))
-         (exfl  (read-file-name
-                 "Create examples file in...  " nil nil nil
-                 (concat exemplify-ert-dev-subdir "/"
-                         exemplify-ert-examples-filename)
-                 nil))
-         (pack  (read-from-minibuffer
-                 "Confirm package name: "
-                 (-> exfl  f-parent  f-parent  f-base)))
-         (libf  (format "%s/%s.el"
-                        (->> exfl  f-parent  f-parent
-                             ;; in case the folder has .el
-                             (s-chop-suffix ".el"))
-                        ;; guess: libfile has same name as parent folder
-                        pack))
-         rtf)
-    (mkdir (f-parent exfl) '-p)
-
-    ;; run-tests.sh
-    (setq rtf (->> exfl f-parent f-parent (f-expand "run-tests.sh")))
-    (unless (f-exists? rtf)
-      (exemplify-ert--rw-template rnts rtf pack)
-      (set-file-modes rtf #o744))
-
-    ;; examples.el
-    (if (not (or (not (f-exists? exfl))
-                 (and (y-or-n-p (s-lex-format
-                                 "File ${exfl} exists. OVERWRITE?"))
-                      (y-or-n-p (s-lex-format
-                                 "Will overwrite ${exfl}. Are you sure?")))))
-        (message "Ok, nothing done")
-      (--> tmpl  f-read
-           (s-replace-all `(("$PACKAGE" . ,pack)
-                            ("$NAME"    . ,(if (f-exists? libf)
-                                               (--> libf  lm-authors
-                                                    (-map #'car it)
-                                                    (s-join ", " it))
-                                             "$NAME"))
-                            ("$YEAR"    . ,(->> (decode-time)
-                                                (nth 5)
-                                                (format "%s"))))
-                          it)
-           (or (f-write it 'utf-8 exfl)
-               (find-file exfl))))))
-
-
 ;;;; Functions
 ;;;;; Equality-defining functions
 
@@ -312,7 +252,68 @@ $PACKAGE with REPL."
        (f-write it 'utf-8 to)))
 
 
-;;;; Minor mode
+;;;; Commands
+;;;;; Create examples/tests file
+
+;;;###autoload
+(defun exemplify-ert-make-new ()
+  "Create an 'examples/tests' file for your new project.
+Run it interactively and confirm filename and directory.
+\(If in doubt, go with ./dev/examples.el as suggested.)
+
+It will also write (if not yet existent) run-tests.sh. You can use
+it to run the tests from the terminal in batch mode instead of, or
+in addition to, running them interactively."
+  (interactive)
+  (let* ((this  (exemplify-ert-libname->libfile 'exemplify-ert))
+         (tmpl  (->> this  f-parent  (f-expand "templates/examples")))
+         (rnts  (->> this  f-parent  (f-expand "templates/run-tests")))
+         (exfl  (read-file-name
+                 "Create examples file in...  " nil nil nil
+                 (concat exemplify-ert-dev-subdir "/"
+                         exemplify-ert-examples-filename)
+                 nil))
+         (pack  (read-from-minibuffer
+                 "Confirm package name: "
+                 (-> exfl  f-parent  f-parent  f-base)))
+         (libf  (format "%s/%s.el"
+                        (->> exfl  f-parent  f-parent
+                             ;; in case the folder has .el
+                             (s-chop-suffix ".el"))
+                        ;; guess: libfile has same name as parent folder
+                        pack))
+         rtf)
+    (mkdir (f-parent exfl) '-p)
+
+    ;; run-tests.sh
+    (setq rtf (->> exfl f-parent f-parent (f-expand "run-tests.sh")))
+    (unless (f-exists? rtf)
+      (exemplify-ert--rw-template rnts rtf pack)
+      (set-file-modes rtf #o744))
+
+    ;; examples.el
+    (if (not (or (not (f-exists? exfl))
+                 (and (y-or-n-p (s-lex-format
+                                 "File ${exfl} exists. OVERWRITE?"))
+                      (y-or-n-p (s-lex-format
+                                 "Will overwrite ${exfl}. Are you sure?")))))
+        (message "Ok, nothing done")
+      (--> tmpl  f-read
+           (s-replace-all `(("$PACKAGE" . ,pack)
+                            ("$NAME"    . ,(if (f-exists? libf)
+                                               (--> libf  lm-authors
+                                                    (-map #'car it)
+                                                    (s-join ", " it))
+                                             "$NAME"))
+                            ("$YEAR"    . ,(->> (decode-time)
+                                                (nth 5)
+                                                (format "%s"))))
+                          it)
+           (or (f-write it 'utf-8 exfl)
+               (find-file exfl))))))
+
+
+;;;;; Minor mode
 
 (defcustom exemplify-ert-fontlock-add-equality-operators t
   "If non-nil, fontify equality-operators for def-examples."
