@@ -260,9 +260,9 @@ Here's an overview of this package's functions that are likely to be of your int
 #+results:
 | Function                          | Summary                                               |
 |-----------------------------------+-------------------------------------------------------|
-| [[#exemplify-ert-make-new][exemplify-ert-make-new]]            | Create an 'examples/tests' file for your new project. |
-|-----------------------------------+-------------------------------------------------------|
 | [[#exemplify-ert][exemplify-ert]]                     | Define ERT tests for function FUN and its EXAMPLES.   |
+|-----------------------------------+-------------------------------------------------------|
+| [[#exemplify-ert-make-new][exemplify-ert-make-new]]            | Create an 'examples/tests' file for your new project. |
 |-----------------------------------+-------------------------------------------------------|
 | [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]]        | Toggle fontification for Exemplify-Ert.               |
 | [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]] | Toggle Exemplify-Ert-Fontify mode in all buffers.     |
@@ -271,22 +271,6 @@ Here's an overview of this package's functions that are likely to be of your int
 They are described in more detail below.
 
 #+results:
-
-** Commands
-
-*** exemplify-ert-make-new =()=
-:PROPERTIES:
-:CUSTOM_ID:          exemplify-ert-make-new
-:END:
-
-Create an 'examples/tests' file for your new project.
-
-Run it interactively and confirm filename and directory.
-(If in doubt, go with ./dev/examples.el as suggested.)
-
-It will also write (if not yet existent) run-tests.sh. You can use
-it to run the tests from the terminal in batch mode instead of, or
-in addition to, running them interactively.
 
 ** Functions
 
@@ -301,9 +285,27 @@ Define ERT tests for function FUN and its EXAMPLES.
 
 This is the macro to use in your examples.el file.
 
-** Minor mode
+** Commands
 
-*** exemplify-ert-fontify-mode =(&optional arg)=
+*** Create examples/tests file
+
+**** exemplify-ert-make-new =()=
+:PROPERTIES:
+:CUSTOM_ID:          exemplify-ert-make-new
+:END:
+
+Create an 'examples/tests' file for your new project.
+
+Run it interactively and confirm filename and directory.
+(If in doubt, go with ./dev/examples.el as suggested.)
+
+It will also write (if not yet existent) run-tests.sh. You can use
+it to run the tests from the terminal in batch mode instead of, or
+in addition to, running them interactively.
+
+*** Minor mode
+
+**** exemplify-ert-fontify-mode =(&optional arg)=
 :PROPERTIES:
 :CUSTOM_ID:          exemplify-ert-fontify-mode
 :END:
@@ -317,7 +319,7 @@ equality operators.
 See also =exemplify-ert-fontify-mode-lighter= and
 [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]].
 
-*** global-exemplify-ert-fontify-mode =(&optional arg)=
+**** global-exemplify-ert-fontify-mode =(&optional arg)=
 :PROPERTIES:
 :CUSTOM_ID:          global-exemplify-ert-fontify-mode
 :END:
