@@ -167,7 +167,7 @@ If you use them together for your library, the effect will be that:
 3. Your =README.org= will use both this documentation and the examples from =dev/examples.el=.
 
 Expanding the above a bit:
-- The elisp file will be the single source of truth for documentation about the functions and commands. This documentation will be seen in context, either inside (as doc strings) or before (as =ormfy-describe= strings) the functions' code.
+- The elisp file will be the single source of truth for documentation about the functions and commands. This documentation will be seen in context, either inside (as doc strings) or before (as =orgreadme-fy-describe= strings) the functions' code.
 
 - This very same documentation can be automatically translated to your =README.org=. But here, instead of the functions' code, you'll have examples of usage of the functions, coming straight from your =dev/examples.el= file.
 

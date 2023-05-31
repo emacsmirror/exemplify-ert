@@ -1,5 +1,5 @@
-# (and (require 'orgreadme-fy) (ormfy-make-new-readme))
-# To create README.org and open it, C-x C-e right here ^
+# (and (require 'orgreadme-fy) (orgreadme-fy-make-new-readme))
+# To create README.org and open it, simply C-x C-e right here ^
 #
 #+title:       Exemplify-ERT
 #+options:     prop:t  num:nil  eval:no  -:nil  toc:nil
@@ -170,7 +170,7 @@ If you use them together for your library, the effect will be that:
 3. Your =README.org= will use both this documentation and the examples from =dev/examples.el=.
 
 Expanding the above a bit:
-- The elisp file will be the single source of truth for documentation about the functions and commands. This documentation will be seen in context, either inside (as doc strings) or before (as =ormfy-describe= strings) the functions' code.
+- The elisp file will be the single source of truth for documentation about the functions and commands. This documentation will be seen in context, either inside (as doc strings) or before (as =orgreadme-fy-describe= strings) the functions' code.
 
 - This very same documentation can be automatically translated to your =README.org=. But here, instead of the functions' code, you'll have examples of usage of the functions, coming straight from your =dev/examples.el= file.
 
@@ -261,7 +261,7 @@ Alternatively, if you don’t have ‘use-package’:
 Here's an overview of this package's functions that are likely to be of your interest:
 
 #+begin_src emacs-lisp :exports results :results raw
-(ormfy-libfile->orgstr
+(orgreadme-fy-libfile->orgstr
  "exemplify-ert.el"
  (list :output-type 'table
        :include-pred
@@ -278,7 +278,7 @@ Here's an overview of this package's functions that are likely to be of your int
 They are described in more detail below.
 
 #+begin_src emacs-lisp :exports results :results raw
-(ormfy-libfile->orgstr
+(orgreadme-fy-libfile->orgstr
  "exemplify-ert.el"
  (list :root-level            2
        :output-type   'describe

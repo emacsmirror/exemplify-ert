@@ -7,7 +7,7 @@ code=$(cat <<EOF
 
   (require 'orgreadme-fy)
   (message "Current directory is: %s" default-directory)
-  (ormfy-make-new-readme "readme-template.org")
+  (orgreadme-fy-make-new-readme "readme-template.org")
 
 EOF
 )
