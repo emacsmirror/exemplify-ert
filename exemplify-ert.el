@@ -84,6 +84,11 @@
 (require 'lisp-mnt) ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
 
 
+;;;; Obsolete symbols
+
+(define-obsolete-function-alias 'approx= 'exemplify-ert-approx= "0.6")
+
+
 ;;;; Package metadata
 
 (defconst exemplify-ert--name "Exemplify-ERT")
