@@ -61,6 +61,11 @@
 ;; further develop the idea. The result was two independent packages that go
 ;; well together: Exemplify-ERT and OrgReadme-fy.
 ;;
+;; A few of this library's functions have borrowed and changed code used in
+;; Dash development, most notably the ‘exemplify-ert’ macro itself,
+;; ‘exemplify-ert-approx=’, ‘exemplify-ert-example->test’, and the
+;; ‘exemplify-ert-fontify-mode’.
+;;
 ;; My thanks to Magnar Sveen and the other Dash contributors.
 ;;
 ;; About dash:
