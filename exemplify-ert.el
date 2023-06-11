@@ -6,7 +6,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2022-03-31
-;; Version:           0.5.5
+;; Version:           0.5.6-git
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          maint, tools, lisp
 ;; Package-Requires:  ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
@@ -81,7 +81,7 @@
 (require 'rx)
 (require 'ert)
 (require 'dash)
-(require 'lisp-mnt) ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
+(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
 
 
 ;;;; Obsolete symbols
@@ -109,7 +109,7 @@
 
 (defgroup exemplify-ert nil
   (format "%s." exemplify-ert--summary)
-  :group 'convenience
+  :group 'lisp
   :link  '(emacs-library-link :tag "Lisp file" "exemplify-ert.el")
   :link  `(file-link :tag "README.org" ,exemplify-ert--readme-org)
   :link  `(url-link  :tag "Homepage"   ,exemplify-ert--homepage))
