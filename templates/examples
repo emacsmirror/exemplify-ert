@@ -25,14 +25,19 @@
 ;;
 ;;;;; From here
 ;;
-;; To run all examples as tests:
+;; 1. (eval-buffer)               ;<--C-x C-e
 ;;
-;; 1. (eval-buffer)         ;<--C-x C-e
+;; 2. then either:
+;;       M-x $PACKAGE-dev-run-all-tests
 ;;
-;; 2. (ert "^$PACKAGE-.*")  ;<--C-x C-e
-;;    (See variable ‘ert-select-tests’ for other selectors, such as
-;;    :new, :failed, etc.) Or: call it interactively:
-;;     M-x ert and add:  "^$PACKAGE-.*"
+;;    or:
+;;       M-x ert                  ; then add:  "^$PACKAGE.*"
+;;
+;;    or:
+;;      (ert "^$PACKAGE.*")   ;<--C-x C-e
+;;
+;;    (See variable ‘ert-select-tests’ for other selectors, such as :new,
+;;    :failed, etc.)
 ;;
 ;;;;; From the command line
 ;;
@@ -77,6 +82,14 @@
 (setq exemplify-ert-ops-user '(( str=> . string=   )
                                (char=> . char-equal)))
 ;; (these are likely not needed^:  you can do it with '(=> . equal))
+
+
+;;;; Commands
+
+(defun $PACKAGE-dev-run-all-tests ()
+  "Run interactively all available ERT tests for $PACKAGE."
+  (interactive)
+  (ert-run-tests-interactively "^$PACKAGE.*"))
 
 
 ;;;; Functions
