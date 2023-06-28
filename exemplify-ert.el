@@ -6,7 +6,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2022-03-31
-;; Version:           0.5.6-git
+;; Version:           0.6.0-git2023.06.28
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          maint, tools, lisp
 ;; Package-Requires:  ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
@@ -156,6 +156,7 @@ It will be stored under ‘exemplify-ert-dev-subdir’."
     (  C=> . h-csv=   )   ; equality for CSVs              │
     (  S=> . h-ssv=   )   ; equality for SSVs              │
     (  J=> . h-json=  )   ; equality for JSONs             │
+    (  K=> . h-kvl=   )   ; equality for key–value lines   │
     (   ~> . exemplify-ert-approx=)) ; equality for floats
   "An alist of equality operators that can be used for your examples.
 
@@ -407,7 +408,7 @@ See also ‘exemplify-ert-fontify-mode-lighter’ and
   :group 'exemplify-ert)
 
 (defcustom exemplify-ert-enable-fontlock nil
-  "If t, fontify Exemplify-Ert's equality operators and ‘exemplify-ert’."
+  "If t, fontify Exemplify-ERT's equality operators and ‘exemplify-ert’."
   :group 'exemplify-ert
   :set (lambda (sym val)
          (set-default sym val)
