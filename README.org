@@ -238,9 +238,7 @@ Having downloaded and installed the package and its dependencies, adapt the conf
 
 #+begin_src emacs-lisp :exports code :eval no
 (use-package exemplify-ert
-  :commands (exemplify-ert-make-new
-             exemplify-ert-fontify-mode
-             global-exemplify-ert-fontify-mode)
+  :demand t
   :config
   (global-exemplify-ert-fontify-mode))
 #+end_src
@@ -340,6 +338,27 @@ See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more informa
 :END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
+
+* News
+:PROPERTIES:
+:custom_id:          news
+:END:
+** 0.6.0
+*** New features
+**** New commands
+***** [[#exemplify-ert-see-readme][exemplify-ert-see-readme]]
+to open this library's local README.org.
+***** [[#exemplify-ert-see-news][exemplify-ert-see-news]]
+to open README.org, narrow into the News heading, skip to the latest, recenter, and show branches.
+**** New equality operators
+***** K=> for [[#h-kvl=][h-kvl=]], which was missing
+**** New in templates
+***** Command to run all tests was added
+*** Fixes
+**** defgroup's group has been fixed
+**** A few fixes in requires
+** 0.5.0
+*** Minor public release
 
 * License
 :PROPERTIES:
