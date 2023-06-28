@@ -416,6 +416,77 @@ See also ‘exemplify-ert-fontify-mode-lighter’ and
   :type 'boolean)
 
 
+;;;;; See README
+
+;;;###autoload
+(defun exemplify-ert-see-readme (&optional heading narrow)
+  "Open exemplify-ert's README.org file.
+Search for the file in exemplify-ert.el's directory.
+
+If found, open it read-only.
+
+If optional argument HEADING is passed, try to navigate to the
+heading after opening it. HEADING should be a string.
+
+If optional argument NARROW is non-nil, narrow to that heading.
+This argument has no effect if HEADING is nil or not found."
+  (interactive)
+  (let ((readme exemplify-ert--readme-org))
+    (if (file-exists-p readme)
+        (let ((pr (make-progress-reporter
+                   (format "Opening %s ... "
+                           (abbreviate-file-name readme)))))
+          (find-file-read-only readme)
+          (when heading
+            (exemplify-ert--goto-org-heading heading narrow))
+          (progress-reporter-done pr))
+      (message "Couldn't find %s's README.org" exemplify-ert--name))))
+
+(defun exemplify-ert--goto-org-heading (heading &optional narrow)
+  "Navigate to org HEADING and optionally NARROW to it."
+  (let* ((hrx (format "^[*]+ %s" heading))
+         (pos (save-match-data
+                (save-excursion
+                  (save-restriction
+                    (widen)
+                    (goto-char (point-max))
+                    (re-search-backward hrx nil t 1))))))
+    (when pos
+      (widen)
+      (goto-char pos)
+      (if (and narrow (fboundp 'org-narrow-to-subtree))
+          (org-narrow-to-subtree)
+        (recenter-top-bottom 1))
+      (when (fboundp 'outline-show-subtree)
+        (outline-show-subtree))
+      (when (fboundp 'org-flag-drawer)
+        (save-excursion
+          (forward-line 1)
+          (org-flag-drawer t))))))
+
+
+;;;;; See News
+
+;;;###autoload
+(defun exemplify-ert-see-news ()
+  "See the News in exemplify-ert's README.org file."
+  (interactive)
+  (exemplify-ert-see-readme "News" 'narrow)
+  (exemplify-ert--display-org-subtree))
+
+(defun exemplify-ert--display-org-subtree ()
+  "Selectively display org subtree."
+  (let ((cmds '(outline-hide-subtree
+                outline-show-children
+                outline-next-heading
+                outline-show-branches)))
+    (and (fboundp (nth 0 cmds))
+         (fboundp (nth 1 cmds))
+         (fboundp (nth 2 cmds))
+         (fboundp (nth 3 cmds))
+         (mapc #'funcall cmds))))
+
+
 ;;;; Wrapping up
 
 (provide 'exemplify-ert)
