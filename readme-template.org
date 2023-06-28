@@ -241,9 +241,7 @@ Having downloaded and installed the package and its dependencies, adapt the conf
 
 #+begin_src emacs-lisp :exports code
 (use-package exemplify-ert
-  :commands (exemplify-ert-make-new
-             exemplify-ert-fontify-mode
-             global-exemplify-ert-fontify-mode)
+  :demand t
   :config
   (global-exemplify-ert-fontify-mode))
 #+end_src
