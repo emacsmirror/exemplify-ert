@@ -12,7 +12,7 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
 1. Write your tests as clean-looking equalities that don't have the noise of =shoulds= and =should-nots= — but still use ERT in the background.
 
    So instead of this:
-   #+BEGIN_SRC emacs-lisp
+   #+begin_src emacs-lisp
    (ert-deftest + ()
      (should (equal (+ 21 21) 42))
      (should (equal (+ 30 12) 42))
@@ -23,10 +23,10 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
      (should (equal (car '(:a 1)) :a))
      (should-error (eval '(car) nil)
                    :type 'wrong-number-of-arguments))
-   #+END_SRC
+   #+end_src
 
    you simply write this:
-   #+BEGIN_SRC emacs-lisp
+   #+begin_src emacs-lisp
    (exemplify-ert +
      (+ 21 21)  => 42
      (+ 30 12)  => 42
@@ -35,7 +35,7 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
    (exemplify-ert car
      (car '(:a 1)) => :a
      (car) !!> wrong-number-of-arguments)
-   #+END_SRC
+   #+end_src
 
    So:
    - Easier to write tests.
@@ -43,7 +43,7 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
    - Tests easily exportable as they are to be shown as usage examples.
 
 2. If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
-   #+BEGIN_SRC emacs-lisp
+   #+begin_src emacs-lisp
    '((   => . equal    )   ; regular equality
      (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
      ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
@@ -59,19 +59,20 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
      (  C=> . h-csv=   )   ; equality for CSVs              │
      (  S=> . h-ssv=   )   ; equality for SSVs              │
      (  J=> . h-json=  )   ; equality for JSONs             │
+     (  K=> . h-kvl=   )   ; equality for key–value lines   │
      (   ~> . exemplify-ert-approx=)) ; equality for floats
-   #+END_SRC
+   #+end_src
 
    So for example, you can write this:
-   #+BEGIN_SRC emacs-lisp
+   #+begin_src emacs-lisp
    (exemplify-ert are-these-plists-equivalent-p
      '(:a 1 :b (:c 3))  P=>  '(:b (:c 3) :a 1)
      '(:a 1 :b 2)       P=>  '(:b 2 :a 1)
      '(:a 1 :b 2)       P=>  '(:b 2 :a 1 :a 4))
-   #+END_SRC
+   #+end_src
 
    which behind the scenes expands to this:
-   #+BEGIN_SRC emacs-lisp
+   #+begin_src emacs-lisp
    (ert-deftest are-these-plists-equivalent-p nil
      (should (h-plist= '(:a 1 :b (:c 3))
                        '(:b (:c 3) :a 1)))
@@ -79,22 +80,22 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
                        '(:b 2 :a 1)))
      (should (h-plist= '(:a 1 :b 2)
                        '(:b 2 :a 1 :a 4))))
-   #+END_SRC
+   #+end_src
 
    where =h-plist== is a function from [[https://flandrew.srht.site/listful/embracing-emacs-lisp-hash-tables-introducing-xht.html][xht]] that tests the equivalence of plists.
 
    Because, you see:
-   #+BEGIN_SRC emacs-lisp
+   #+begin_src emacs-lisp
    (plist-get '(:a 1 :b 2)      :a) => 1
    (plist-get '(:b 2 :a 1 :a 4) :a) => 1
 
    (plist-get '(:a 1 :b 2)      :b) => 2
    (plist-get '(:b 2 :a 1 :a 4) :b) => 2
-   #+END_SRC
+   #+end_src
 
 3. The format is compatible to be used by [[https://flandrew.srht.site/listful/sw-emacs-orgreadme-fy.html][OrgReadme-fy]] to export your tests/examples into a nicely-formatted =README.org=. Like this:
 
-   #+BEGIN_SRC org
+   #+begin_src org
    ,#+name: examples-+
    ,#+begin_src emacs-lisp
     (+ 21 21)  => 42
@@ -114,7 +115,7 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
     '(:a 1 :b 2)      P=> '(:b 2 :a 1)
     '(:a 1 :b 2)      P=> '(:b 2 :a 1 :a 4)
    ,#+end_src
-   #+END_SRC
+   #+end_src
 
 ** Is Exemplify-ERT for you?
 :PROPERTIES:
@@ -256,15 +257,15 @@ Alternatively, if you don’t have ‘use-package’:
 Here's an overview of this package's functions that are likely to be of your interest:
 
 #+results:
-| Function                          | Summary                                               |
-|-----------------------------------+-------------------------------------------------------|
-| [[#exemplify-ert][exemplify-ert]]                     | Define ERT tests for function FUN and its EXAMPLES.   |
-|-----------------------------------+-------------------------------------------------------|
-| [[#exemplify-ert-make-new][exemplify-ert-make-new]]            | Create an 'examples/tests' file for your new project. |
-|-----------------------------------+-------------------------------------------------------|
-| [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]]        | Toggle fontification for Exemplify-Ert.               |
-| [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]] | Toggle Exemplify-Ert-Fontify mode in all buffers.     |
-|-----------------------------------+-------------------------------------------------------|
+| Function                          | Summary                                             |
+|-----------------------------------+-----------------------------------------------------|
+| [[#exemplify-ert][exemplify-ert]]                     | Define ERT tests for function FUN and its EXAMPLES. |
+|-----------------------------------+-----------------------------------------------------|
+| [[#exemplify-ert-make-new][exemplify-ert-make-new]]            | Create an examples/tests file for your new project. |
+|-----------------------------------+-----------------------------------------------------|
+| [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]]        | Toggle fontification for Exemplify-Ert.             |
+| [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]] | Toggle Exemplify-Ert-Fontify mode in all buffers.   |
+|-----------------------------------+-----------------------------------------------------|
 
 They are described in more detail below.
 
@@ -292,7 +293,7 @@ This is the macro to use in your examples.el file.
 :CUSTOM_ID:          exemplify-ert-make-new
 :END:
 
-Create an 'examples/tests' file for your new project.
+Create an examples/tests file for your new project.
 
 Run it interactively and confirm filename and directory.
 (If in doubt, go with ./dev/examples.el as suggested.)
@@ -311,11 +312,26 @@ in addition to, running them interactively.
 Toggle fontification for Exemplify-Ert.
 
 This is a buffer-local minor mode intended for Emacs Lisp buffers.
-Enabling it causes syntax highlighting of exemplify-ert macros and
+Enabling it causes syntax highlighting of exemplify-ert's macros and
 equality operators.
 
 See also =exemplify-ert-fontify-mode-lighter= and
 [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]].
+
+This is a minor mode.  If called interactively, toggle the
+`Exemplify-Ert-Fontify mode' mode.  If the prefix argument is
+positive, enable the mode, and if it is zero or negative, disable
+the mode.
+
+If called from Lisp, toggle the mode if ARG is =toggle=.  Enable
+the mode if ARG is nil, omitted, or is a positive number.  Disable
+the mode if ARG is a negative number.
+
+To check whether the minor mode is enabled in the current buffer,
+evaluate [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]].
+
+The mode's hook is called both when the mode is enabled and when it
+is disabled.
 
 **** global-exemplify-ert-fontify-mode =(&optional arg)=
 :PROPERTIES:
@@ -325,12 +341,17 @@ See also =exemplify-ert-fontify-mode-lighter= and
 Toggle Exemplify-Ert-Fontify mode in all buffers.
 
 With prefix ARG, enable Global Exemplify-Ert-Fontify mode if ARG is positive;
-otherwise, disable it.  If called from Lisp, enable the mode if
-ARG is omitted or nil.
+otherwise, disable it.
+
+If called from Lisp, toggle the mode if ARG is =toggle=.
+Enable the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
 
 Exemplify-Ert-Fontify mode is enabled in all buffers where
 =exemplify-ert--turn-on-fontify-mode= would do it.
-See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on Exemplify-Ert-Fontify mode.
+
+See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on Exemplify-Ert-Fontify
+mode.
 
 * Contributing
 :PROPERTIES:
