@@ -6,7 +6,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:            flandrew
 ;; Created:           2022-03-31
-;; Version:           0.6.0
+;; Version:           0.6.1-git2024.07.31
 ;; Homepage:          <https://flandrew.srht.site/listful/software.html>
 ;; Keywords:          maint, tools, lisp
 ;; Package-Requires:  ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
@@ -160,7 +160,7 @@ It will be stored under ‘exemplify-ert-dev-subdir’."
     (   ~> . exemplify-ert-approx=)) ; equality for floats
   "An alist of equality operators that can be used for your examples.
 
-To use any of these starting with 'h-' you'll need to (require 'xht) in your
+To use any of these starting with h- you'll need to (require \\='xht) in your
 examples.el. They allow the comparison of hash tables, alists and others. You
 don't need to use them, and they being on this list will cause no errors.
 
@@ -181,8 +181,8 @@ you want (though I'd suggest to pick some different symbol instead).
 To add your own operators, do it directly in the examples.el file. It should
 look somewhat like this:
 
-  (setq exemplify-ert-ops-user '(( str=> . string=   )
-                             (char=> . char-equal)))
+  (setq exemplify-ert-ops-user \\='(( str=> . string=   )
+                                 (char=> . char-equal)))
 
 After which you can now add examples such as:
 
@@ -268,7 +268,7 @@ $PACKAGE with REPL."
 
 ;;;###autoload
 (defun exemplify-ert-make-new ()
-  "Create an 'examples/tests' file for your new project.
+  "Create an examples/tests file for your new project.
 Run it interactively and confirm filename and directory.
 \(If in doubt, go with ./dev/examples.el as suggested.)
 
@@ -378,7 +378,7 @@ nothing (the default)."
 (define-minor-mode exemplify-ert-fontify-mode
   "Toggle fontification for Exemplify-Ert.
 This is a buffer-local minor mode intended for Emacs Lisp buffers.
-Enabling it causes syntax highlighting of exemplify-ert macros and
+Enabling it causes syntax highlighting of exemplify-ert's macros and
 equality operators.
 
 See also ‘exemplify-ert-fontify-mode-lighter’ and
