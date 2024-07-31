@@ -62,6 +62,7 @@ Exemplify-ERT helps you write clean-looking examples that double as regression t
      (  C=> . h-csv=   )   ; equality for CSVs              │
      (  S=> . h-ssv=   )   ; equality for SSVs              │
      (  J=> . h-json=  )   ; equality for JSONs             │
+     (  K=> . h-kvl=   )   ; equality for key–value lines   │
      (   ~> . exemplify-ert-approx=)) ; equality for floats
    #+end_src
 
