@@ -9,6 +9,5 @@ cd dev || { echo "Cannot cd to dev directory" >&2
 "${EMACS:-emacs}"                        \
     --batch                              \
     --load "$HOME/.emacs.d/init.el"      \
-    --load "../exemplify-ert.el"         \
     --load "examples.el"                 \
     --funcall ert-run-tests-batch-and-exit
