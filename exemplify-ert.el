@@ -96,7 +96,9 @@
 
 ;;;; Obsolete symbols
 
-(define-obsolete-function-alias 'approx= 'exemplify-ert-approx= "0.6")
+(define-obsolete-function-alias 'approx= 'exemplify-ert-approx= "0.6.0")
+(make-obsolete-variable
+ 'exemplify-ert-enable-fontlock #'global-exemplify-ert-fontify-mode "0.6.1")
 
 
 ;;;; Package metadata
@@ -419,13 +421,15 @@ See also ‘exemplify-ert-fontify-mode-lighter’ and
   exemplify-ert-fontify-mode exemplify-ert--turn-on-fontify-mode
   :group 'exemplify-ert)
 
+;; Obsoleted
 (defcustom exemplify-ert-enable-fontlock nil
   "If t, fontify Exemplify-ERT's equality operators and ‘exemplify-ert’."
+  :package-version '(exemplify-ert "0.5.0")
   :group 'exemplify-ert
-  :set (lambda (sym val)
-         (set-default sym val)
-         (global-exemplify-ert-fontify-mode (if val 1 0)))
-  :type 'boolean)
+  :type  'boolean
+  :set   (lambda (sym val)
+           (set-default sym val)
+           (global-exemplify-ert-fontify-mode (if val 1 0))))
 
 
 ;;;;; See README
