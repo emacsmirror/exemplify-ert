@@ -91,7 +91,7 @@
 (require 'rx)
 (require 'ert)
 (require 'dash)
-(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
+(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-homepage’, ‘lm-version’, ‘lm-header’
 
 
 ;;;; Obsolete symbols
@@ -101,18 +101,20 @@
 
 ;;;; Package metadata
 
-(defconst exemplify-ert--name "Exemplify-ERT")
+(defvar exemplify-ert--name "Exemplify-ERT")
 
-(defconst exemplify-ert--dot-el
+(defvar exemplify-ert--dot-el
   (format "%s.el" (file-name-sans-extension (eval-and-compile
                                               (or load-file-name
                                                   buffer-file-name)))))
-(defconst exemplify-ert--readme-org
+(defvar exemplify-ert--readme-org
   (expand-file-name "README.org" (file-name-directory exemplify-ert--dot-el)))
 
-(defconst exemplify-ert--summary  (lm-summary  exemplify-ert--dot-el))
-(defconst exemplify-ert--version  (lm-version  exemplify-ert--dot-el))
-(defconst exemplify-ert--homepage (lm-homepage exemplify-ert--dot-el))
+(defvar exemplify-ert--summary  (lm-summary   exemplify-ert--dot-el))
+(defvar exemplify-ert--homepage (lm-homepage  exemplify-ert--dot-el))
+(defvar exemplify-ert--version  (lm-with-file exemplify-ert--dot-el
+                                  (or (lm-header "package-version")
+                                      (lm-version))))
 
 
 ;;;; Customizable variables
