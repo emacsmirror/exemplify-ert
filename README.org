@@ -244,7 +244,7 @@ Having downloaded and installed the package and its dependencies, adapt the conf
   (global-exemplify-ert-fontify-mode))
 #+end_src
 
-Alternatively, if you don’t have ‘use-package’:
+Alternatively, if you don’t have =use-package=:
 #+begin_src emacs-lisp :exports code :eval no
 (require 'exemplify-ert)
 #+end_src
@@ -265,6 +265,10 @@ Here's an overview of this package's functions that are likely to be of your int
 |-----------------------------------+-----------------------------------------------------|
 | [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]]        | Toggle fontification for Exemplify-Ert.             |
 | [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]] | Toggle Exemplify-Ert-Fontify mode in all buffers.   |
+|-----------------------------------+-----------------------------------------------------|
+| [[#exemplify-ert-see-readme][exemplify-ert-see-readme]]          | Open exemplify-ert's README.org file.               |
+|-----------------------------------+-----------------------------------------------------|
+| [[#exemplify-ert-see-news][exemplify-ert-see-news]]            | See the News in exemplify-ert's README.org file.    |
 |-----------------------------------+-----------------------------------------------------|
 
 They are described in more detail below.
@@ -324,14 +328,14 @@ positive, enable the mode, and if it is zero or negative, disable
 the mode.
 
 If called from Lisp, toggle the mode if ARG is =toggle=.  Enable
-the mode if ARG is nil, omitted, or is a positive number.  Disable
-the mode if ARG is a negative number.
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
 
 To check whether the minor mode is enabled in the current buffer,
 evaluate [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]].
 
-The mode's hook is called both when the mode is enabled and when it
-is disabled.
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
 
 **** global-exemplify-ert-fontify-mode =(&optional arg)=
 :PROPERTIES:
@@ -340,8 +344,8 @@ is disabled.
 
 Toggle Exemplify-Ert-Fontify mode in all buffers.
 
-With prefix ARG, enable Global Exemplify-Ert-Fontify mode if ARG is positive;
-otherwise, disable it.
+With prefix ARG, enable Global Exemplify-Ert-Fontify mode if ARG is
+positive; otherwise, disable it.
 
 If called from Lisp, toggle the mode if ARG is =toggle=.
 Enable the mode if ARG is nil, omitted, or is a positive number.
@@ -350,8 +354,36 @@ Disable the mode if ARG is a negative number.
 Exemplify-Ert-Fontify mode is enabled in all buffers where
 =exemplify-ert--turn-on-fontify-mode= would do it.
 
-See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on Exemplify-Ert-Fontify
-mode.
+See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on
+Exemplify-Ert-Fontify mode.
+
+*** See README
+
+**** exemplify-ert-see-readme =(&optional heading narrow)=
+:PROPERTIES:
+:CUSTOM_ID:          exemplify-ert-see-readme
+:END:
+
+Open exemplify-ert's README.org file.
+
+Search for the file in exemplify-ert.el's directory.
+
+If found, open it read-only.
+
+If optional argument HEADING is passed, try to navigate to the
+heading after opening it. HEADING should be a string.
+
+If optional argument NARROW is non-nil, narrow to that heading.
+This argument has no effect if HEADING is nil or not found.
+
+*** See News
+
+**** exemplify-ert-see-news =()=
+:PROPERTIES:
+:CUSTOM_ID:          exemplify-ert-see-news
+:END:
+
+See the News in exemplify-ert's README.org file.
 
 * Contributing
 :PROPERTIES:
@@ -364,7 +396,16 @@ See my page [[https://flandrew.srht.site/listful/software.html][Software]] for i
 :PROPERTIES:
 :custom_id:          news
 :END:
+** 0.6.1 (unreleased — not yet tagged)
+*** Changes
+**** Obsolescence
+***** Customizable variables
+****** This is now obsolete
+- ~exemplify-ert-enable-fontlock~
+  Use [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]] instead.
 ** 0.6.0
+*** Exemplify-ERT News
+This release brings new commands and new equality operators.
 *** New features
 **** New commands
 ***** [[#exemplify-ert-see-readme][exemplify-ert-see-readme]]
@@ -372,7 +413,7 @@ to open this library's local README.org.
 ***** [[#exemplify-ert-see-news][exemplify-ert-see-news]]
 to open README.org, narrow into the News heading, skip to the latest, recenter, and show branches.
 **** New equality operators
-***** K=> for [[#h-kvl=][h-kvl=]], which was missing
+***** =K=>= for =h-kvl=, which was missing
 **** New in templates
 ***** Command to run all tests was added
 *** Fixes
