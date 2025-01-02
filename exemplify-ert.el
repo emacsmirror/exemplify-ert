@@ -129,14 +129,16 @@
 (defcustom exemplify-ert-dev-subdir "dev"
   "Subdirectory that will have your examples file.
 The examples file's name is defined by ‘exemplify-ert-examples-filename’."
-  :type  'string
-  :group 'exemplify-ert)
+  :package-version '(exemplify-ert "0.5.0")
+  :group 'exemplify-ert
+  :type  'string)
 
 (defcustom exemplify-ert-examples-filename "examples.el"
   "Name of your examples file.
 It will be stored under ‘exemplify-ert-dev-subdir’."
-  :type  'string
-  :group 'exemplify-ert)
+  :package-version '(exemplify-ert "0.5.0")
+  :group 'exemplify-ert
+  :type  'string)
 
 ;; See also, under Minor mode:
 ;; ‘exemplify-ert-fontlock-add-equality-operators’,
@@ -335,13 +337,15 @@ in addition to, running them interactively."
 
 (defcustom exemplify-ert-fontlock-add-equality-operators t
   "If non-nil, fontify equality-operators for def-examples."
+  :package-version '(exemplify-ert "0.5.0")
   :group 'exemplify-ert
-  :type 'boolean)
+  :type  'boolean)
 
 (defcustom exemplify-ert-fontlock-add-exemplify-ert-macros t
   "If non-nil, fontify ‘exemplify-ert’."
+  :package-version '(exemplify-ert "0.5.0")
   :group 'exemplify-ert
-  :type 'boolean)
+  :type  'boolean)
 
 (defun exemplify-ert--ops ()
   "Equality operators."
@@ -377,6 +381,7 @@ in addition to, running them interactively."
 Either a string to display in the mode line when function
 ‘exemplify-ert-fontify-mode’ is on, or nil to display
 nothing (the default)."
+  :package-version '(exemplify-ert "0.5.0")
   :group 'exemplify-ert
   :type '(choice (string :tag "Lighter" :value "")
                  (const  :tag "Nothing" nil)))
