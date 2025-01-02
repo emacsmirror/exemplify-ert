@@ -1,19 +1,21 @@
 ;;; examples.el --- Examples/tests for Exemplify-ERT  -*- lexical-binding: t -*-
 
-;; SPDX-FileCopyrightText:  © flandrew <https://keyoxide.org/191F5B3E212EF1E515C19918AF32B9A5C1CCCB2D>
+;; SPDX-FileCopyrightText: © flandrew <https://flandrew.srht.site/listful>
+
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
-;; This file is part of Exemplify-ERT, which is NOT part of GNU Emacs.
-
-;; This program is free software: you can redistribute it and/or modify it
-;; under the terms of the GNU General Public License as published by the Free
-;; Software Foundation, either version 3 of the License, or (at your option)
-;; any later version.
+;; This file is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published
+;; by the Free Software Foundation, either version 3 of the License,
+;; or (at your option) any later version.
 ;;
-;; This program is distributed in the hope that it will be useful, but WITHOUT
-;; ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-;; FITNESS FOR A PARTICULAR PURPOSE. For more details, see the full license at
-;; either LICENSES/GPL-3.0-or-later.txt or <https://www.gnu.org/licenses/>.
+;; This file is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+;; GNU General Public License for more details.
+;;
+;; You should have received a copy of the GNU General Public License
+;; along with this file. If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
 ;;
