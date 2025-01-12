@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2022-03-31
-;; Updated:   2025-01-02
+;; Updated:   2025-01-12
 ;; Keywords:  maint, tools, lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.6.1
+;; Package-Version:  0.6.1.1-git
 ;; Package-Requires: ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
 ;;---------------------------------------------------------------------------
 
@@ -151,7 +151,7 @@ It will be stored under ‘exemplify-ert-dev-subdir’."
 
 ;;;; Other variables
 
-(defconst exemplify-ert-ops-default
+(defvar exemplify-ert-ops-default
   '((   => . equal    )   ; regular equality
     (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
     ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
