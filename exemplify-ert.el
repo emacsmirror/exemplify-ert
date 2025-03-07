@@ -34,7 +34,7 @@
 ;; examples. Features:
 ;;
 ;; - Write your tests as clean-looking equalities that don't have the noise of
-;;   shoulds and should-nots — but still uses ERT in the background.
+;;   shoulds and should-nots — but still use ERT behind the scenes.
 ;;
 ;; - If should-equal and should-error aren't enough for you, use a list
 ;;   of pre-defined symbols that correspond to pre-defined equality functions.
