@@ -232,8 +232,8 @@ differences in implementation between systems. Used in place of
      `(should (equal (should-error ,actual) ',expected)))
     (_
      (-let [(actual op expected) example]
-       (let* ((alist (-concat exemplify-ert-ops-user
-                              exemplify-ert-ops-default))
+       (let* ((alist (append exemplify-ert-ops-user
+                             exemplify-ert-ops-default))
               (fun   (cdr (assoc op alist)))
               (ops   (-map #'car alist)))
          (unless (member op ops)
@@ -347,8 +347,8 @@ in addition to, running them interactively."
 
 (defun exemplify-ert--ops ()
   "Equality operators."
-  (->> (-concat exemplify-ert-ops-user
-                exemplify-ert-ops-default)
+  (->> (append exemplify-ert-ops-user
+               exemplify-ert-ops-default)
        (-map #'car)   (cons '!!>)   -uniq))
 
 (defun exemplify-ert--fontlock-make-keywords ()
