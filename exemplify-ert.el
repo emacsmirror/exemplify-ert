@@ -132,15 +132,13 @@
   "Subdirectory that will have your examples file.
 The examples file's name is defined by ‘exemplify-ert-examples-filename’."
   :package-version '(exemplify-ert "0.5.0")
-  :group 'exemplify-ert
-  :type  'string)
+  :type 'string)
 
 (defcustom exemplify-ert-examples-filename "examples.el"
   "Name of your examples file.
 It will be stored under ‘exemplify-ert-dev-subdir’."
   :package-version '(exemplify-ert "0.5.0")
-  :group 'exemplify-ert
-  :type  'string)
+  :type 'string)
 
 ;; See also, under Minor mode:
 ;; ‘exemplify-ert-fontlock-add-equality-operators’,
@@ -340,14 +338,12 @@ in addition to, running them interactively."
 (defcustom exemplify-ert-fontlock-add-equality-operators t
   "If non-nil, fontify equality-operators for def-examples."
   :package-version '(exemplify-ert "0.5.0")
-  :group 'exemplify-ert
-  :type  'boolean)
+  :type 'boolean)
 
 (defcustom exemplify-ert-fontlock-add-exemplify-ert-macros t
   "If non-nil, fontify ‘exemplify-ert’."
   :package-version '(exemplify-ert "0.5.0")
-  :group 'exemplify-ert
-  :type  'boolean)
+  :type 'boolean)
 
 (defun exemplify-ert--ops ()
   "Equality operators."
@@ -384,7 +380,6 @@ Either a string to display in the mode line when function
 ‘exemplify-ert-fontify-mode’ is on, or nil to display
 nothing (the default)."
   :package-version '(exemplify-ert "0.5.0")
-  :group 'exemplify-ert
   :type '(choice (string :tag "Lighter" :value "")
                  (const  :tag "Nothing" nil)))
 
@@ -397,7 +392,7 @@ equality operators.
 
 See also ‘exemplify-ert-fontify-mode-lighter’ and
 ‘global-exemplify-ert-fontify-mode’."
-  :group 'exemplify-ert :lighter exemplify-ert-fontify-mode-lighter
+  :lighter exemplify-ert-fontify-mode-lighter
   (if exemplify-ert-fontify-mode
       (font-lock-add-keywords nil (exemplify-ert--fontlock-make-keywords) t)
     (font-lock-remove-keywords nil (exemplify-ert--fontlock-make-keywords)))
@@ -410,18 +405,16 @@ See also ‘exemplify-ert-fontify-mode-lighter’ and
 
 ;;;###autoload
 (define-globalized-minor-mode global-exemplify-ert-fontify-mode
-  exemplify-ert-fontify-mode exemplify-ert--turn-on-fontify-mode
-  :group 'exemplify-ert)
+  exemplify-ert-fontify-mode exemplify-ert--turn-on-fontify-mode)
 
 ;; Obsoleted
 (defcustom exemplify-ert-enable-fontlock nil
   "If t, fontify Exemplify-ERT's equality operators and ‘exemplify-ert’."
   :package-version '(exemplify-ert "0.5.0")
-  :group 'exemplify-ert
-  :type  'boolean
-  :set   (lambda (sym val)
-           (set-default sym val)
-           (global-exemplify-ert-fontify-mode (if val 1 0))))
+  :type 'boolean
+  :set  (lambda (sym val)
+          (set-default sym val)
+          (global-exemplify-ert-fontify-mode (if val 1 0))))
 
 
 ;;;;; See README
