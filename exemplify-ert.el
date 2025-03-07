@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2022-03-31
-;; Updated:   2025-01-12
+;; Updated:   2025-03-07
 ;; Keywords:  maint, tools, lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.6.1.1
+;; Package-Version:  0.6.2-git
 ;; Package-Requires: ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
 ;;---------------------------------------------------------------------------
 
@@ -401,15 +401,7 @@ See also ‘exemplify-ert-fontify-mode-lighter’ and
   (if exemplify-ert-fontify-mode
       (font-lock-add-keywords nil (exemplify-ert--fontlock-make-keywords) t)
     (font-lock-remove-keywords nil (exemplify-ert--fontlock-make-keywords)))
-  (cond ((fboundp 'font-lock-flush) ;; Added in Emacs 25.
-         (font-lock-flush))
-        ;; ‘font-lock-fontify-buffer’ unconditionally enables
-        ;; ‘font-lock-mode’ and is marked ‘interactive-only’ in later
-        ;; Emacs versions which have ‘font-lock-flush’, so we guard
-        ;; and pacify as needed, respectively.
-        (font-lock-mode
-         (with-no-warnings
-           (font-lock-fontify-buffer)))))
+  (font-lock-flush))
 
 (defun exemplify-ert--turn-on-fontify-mode ()
   "Enable variable ‘exemplify-ert-fontify-mode’ if in an Emacs Lisp buffer."
