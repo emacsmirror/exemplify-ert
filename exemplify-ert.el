@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2022-03-31
-;; Updated:   2025-03-07
+;; Updated:   2025-05-03
 ;; Keywords:  maint, tools, lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.6.2
+;; Package-Version:  0.6.2.1-git
 ;; Package-Requires: ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
 ;;---------------------------------------------------------------------------
 
@@ -73,7 +73,7 @@
 ;;
 ;; My thanks to Magnar Sveen and the other Dash contributors.
 ;;
-;; About dash:
+;; dash
 ;;   SPDX-FileCopyrightText:  © 2012 Free Software Foundation, Inc.
 ;;   SPDX-License-Identifier: GPL-3.0-or-later
 ;;   Author:                  Magnar Sveen
