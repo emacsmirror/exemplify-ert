@@ -115,6 +115,23 @@ Because, you see:
 (plist-get '(:a 1 :b 2)      :b) => 2
 (plist-get '(:b 2 :a 1 :a 4) :b) => 2
 #+end_src
+
+And since you can't test hash table equality with =equal=, =h== is particularly useful:
+
+#+begin_src emacs-lisp
+(equal #s(hash-table) #s(hash-table)) => nil  ;!!
+
+(h= #s(hash-table) #s(hash-table))    => t
+
+(h= #s(hash-table data (:a 1 :b 2))
+    #s(hash-table data (:a 1 :b 2)))
+=> t
+
+(exemplify-ert hash-table-equality
+  #s(hash-table) H=> #s(hash-table)
+  (h* :a 1 :b 2) H=> (h* :a 1 :b 2))
+#+end_src
+
 ** Ready for your README
 :PROPERTIES:
 :custom_id:          ready-for-your-readme
