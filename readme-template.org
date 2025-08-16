@@ -49,11 +49,23 @@ So:
 - Easier to read and understand tests at a glance.
 - Tests easily exportable as they are to be shown as usage examples.
 
+** One keypress to (re)insert and align evaluations
+:PROPERTIES:
+:custom_id:          one-keypress-to-re-insert-and-align-evaluations
+:END:
+
+Exemplify-ERT, [[https://flandrew.srht.site/listful/sw-emacs-exemplify-align.html][Exemplify-Align]], and [[https://flandrew.srht.site/listful/sw-emacs-exemplify-eval.html][Exemplify-Eval]] are independent libraries that complement each other:
+
+- Exemplify-Align — align arrowheads (easier to compare and make sense of results).
+- Exemplify-Eval — (re)insert arrow and evaluation of one or more sexps — with a single keypress.
+- Exemplify-ERT — run tests represented by pairs such as ~(+ 30 10 2) => 42~.
+
 ** Several equality functions
 :PROPERTIES:
 :custom_id:          several-equality-functions
 :END:
 If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
+
 #+begin_src emacs-lisp
 '((   => . equal    )   ; regular equality
   (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in

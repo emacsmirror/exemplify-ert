@@ -39,8 +39,16 @@
 ;; - If should-equal and should-error aren't enough for you, use a list
 ;;   of pre-defined symbols that correspond to pre-defined equality functions.
 ;;
-;; It's independent from, but goes hand-in-hand with, OrgReadme-fy, in case
-;; you wish to export your tests/examples into a nicely-formatted README.org.
+;;
+;; Exemplify-ERT is independent from, but goes hand in hand with:
+;;
+;; - Exemplify-Align, with which you can align the arrowheads of evaluations.
+;;
+;; - Exemplify-Eval, with which you can easily (re)insert arrow and evaluation
+;;   of one or more sexps — with a single keypress.
+;;
+;; - OrgReadme-fy, in case you wish to export your tests/examples into a
+;;   nicely-formatted README.org.
 ;;
 ;;;; For all the details, please do see the README
 ;;
