@@ -1,5 +1,5 @@
-#+title: Exemplify-ERT
 #+options: prop:nil  num:nil  eval:no  -:nil  toc:nil
+#+title: Exemplify-ERT
 #+toc: headlines t
 
 * Overview
@@ -7,115 +7,258 @@
 :custom_id:          overview
 :END:
 
-Exemplify-ERT helps you write clean-looking examples that double as regression tests. Features:
+Exemplify-ERT helps you write clean-looking examples that double as regression tests.
 
-1. Write your tests as clean-looking equalities that don't have the noise of =shoulds= and =should-nots= — but still use ERT in the background.
+** Features
+:PROPERTIES:
+:custom_id:          features
+:END:
 
-   So instead of this:
-   #+begin_src emacs-lisp
-   (ert-deftest + ()
-     (should (equal (+ 21 21) 42))
-     (should (equal (+ 30 12) 42))
-     (should-error (eval '(+ "4" 2) nil)
-                   :type 'error))
+*** Clean and readable
+:PROPERTIES:
+:custom_id:          clean-and-readable
+:END:
+Write your tests as clean-looking equalities that don't have the noise of =shoulds= and =should-nots= — but still use ERT in the background.
 
-   (ert-deftest car ()
-     (should (equal (car '(:a 1)) :a))
-     (should-error (eval '(car) nil)
-                   :type 'wrong-number-of-arguments))
-   #+end_src
+So instead of this:
+#+begin_src emacs-lisp :exports code :eval no
+(ert-deftest + ()
+  (should (equal (+ 21 21) 42))
+  (should (equal (+ 30 12) 42))
+  (should-error (eval '(+ "4" 2) nil)
+                :type 'error))
 
-   you simply write this:
-   #+begin_src emacs-lisp
-   (exemplify-ert +
-     (+ 21 21)  => 42
-     (+ 30 12)  => 42
-     (+ "4" 2) !!> error)
+(ert-deftest car ()
+  (should (equal (car '(:a 1)) :a))
+  (should-error (eval '(car) nil)
+                :type 'wrong-number-of-arguments))
+#+end_src
 
-   (exemplify-ert car
-     (car '(:a 1)) => :a
-     (car) !!> wrong-number-of-arguments)
-   #+end_src
+you simply write this:
+#+begin_src emacs-lisp :exports code :eval no
+(exemplify-ert +
+  (+ 21 21)  => 42
+  (+ 30 12)  => 42
+  (+ "4" 2) !!> error)
 
-   So:
-   - Easier to write tests.
-   - Easier to read and understand tests at a glance.
-   - Tests easily exportable as they are to be shown as usage examples.
+(exemplify-ert car
+  (car '(:a 1)) => :a
+  (car) !!> wrong-number-of-arguments)
+#+end_src
 
-2. If only =should-equal= and =should-error= aren't enough for you, use a list of pre-defined symbols that correspond to pre-defined equality functions. Namely:
-   #+begin_src emacs-lisp
-   '((   => . equal    )   ; regular equality
-     (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
-     ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
-     ( H==> . h==      )   ; equality for hash tables       │  by the same
-     (  H=> . h=       )   ; equality for hash tables       │  author. They
-     ( H_=> . h_=      )   ; equality for hash tables       │  allow you to
-     ( H~=> . h~=      )   ; equality for hash tables       │  compare objs
-     (  O=> . h-orgtbl=)   ; equality for org table strings │  with same kv
-     (  A=> . h-alist= )   ; equality for association lists │  pairs.
-     (  P=> . h-plist= )   ; equality for property lists    │
-     (  L=> . h-lol=   )   ; equality for lists of lists    │
-     (  T=> . h-tsv=   )   ; equality for TSVs              │
-     (  C=> . h-csv=   )   ; equality for CSVs              │
-     (  S=> . h-ssv=   )   ; equality for SSVs              │
-     (  J=> . h-json=  )   ; equality for JSONs             │
-     (  K=> . h-kvl=   )   ; equality for key–value lines   │
-     (   ~> . exemplify-ert-approx=)) ; equality for floats
-   #+end_src
+So:
+- Easier to write tests.
+- Easier to read and understand tests at a glance.
+- Tests easily exportable as they are to be shown as usage examples.
 
-   So for example, you can write this:
-   #+begin_src emacs-lisp
-   (exemplify-ert are-these-plists-equivalent-p
-     '(:a 1 :b (:c 3))  P=>  '(:b (:c 3) :a 1)
-     '(:a 1 :b 2)       P=>  '(:b 2 :a 1)
-     '(:a 1 :b 2)       P=>  '(:b 2 :a 1 :a 4))
-   #+end_src
+*** One keypress to (re)insert and align evaluations
+:PROPERTIES:
+:custom_id:          one-keypress-to-re-insert-and-align-evaluations
+:END:
 
-   which behind the scenes expands to this:
-   #+begin_src emacs-lisp
-   (ert-deftest are-these-plists-equivalent-p nil
-     (should (h-plist= '(:a 1 :b (:c 3))
-                       '(:b (:c 3) :a 1)))
-     (should (h-plist= '(:a 1 :b 2)
-                       '(:b 2 :a 1)))
-     (should (h-plist= '(:a 1 :b 2)
-                       '(:b 2 :a 1 :a 4))))
-   #+end_src
+[[https://flandrew.srht.site/listful/sw-emacs-exemplify-align.html][Exemplify-Align]], [[https://flandrew.srht.site/listful/sw-emacs-exemplify-eval.html][Exemplify-Eval]], and Exemplify-ERT are independent libraries that complement each other:
 
-   where =h-plist== is a function from [[https://flandrew.srht.site/listful/embracing-emacs-lisp-hash-tables-introducing-xht.html][xht]] that tests the equivalence of plists.
+- Exemplify-Align — align arrowheads (easier to compare and make sense of results).
+- Exemplify-Eval — (re)insert arrow and evaluation of one or more sexps — with a single keypress.
+- Exemplify-ERT — run tests represented by pairs such as ~(+ 30 10 2) => 42~.
 
-   Because, you see:
-   #+begin_src emacs-lisp
-   (plist-get '(:a 1 :b 2)      :a) => 1
-   (plist-get '(:b 2 :a 1 :a 4) :a) => 1
+*** Ready for your README
+:PROPERTIES:
+:custom_id:          ready-for-your-readme
+:END:
+The format is compatible with [[https://flandrew.srht.site/listful/sw-emacs-orgreadme-fy.html][OrgReadme-fy]], which can export your tests/examples into a nicely-formatted =README.org=. Like this:
 
-   (plist-get '(:a 1 :b 2)      :b) => 2
-   (plist-get '(:b 2 :a 1 :a 4) :b) => 2
-   #+end_src
+#+begin_src org
+,#+name: examples-+
+,#+begin_src emacs-lisp
+ (+ 21 21)  => 42
+ (+ 30 12)  => 42
+ (+ "4" 2) !!> error
+,#+end_src
 
-3. The format is compatible to be used by [[https://flandrew.srht.site/listful/sw-emacs-orgreadme-fy.html][OrgReadme-fy]] to export your tests/examples into a nicely-formatted =README.org=. Like this:
+,#+name: examples-car
+,#+begin_src emacs-lisp
+ (car '(:a 1)) => :a
+ (car) !!> wrong-number-of-arguments
+,#+end_src
+#+end_src
 
-   #+begin_src org
-   ,#+name: examples-+
-   ,#+begin_src emacs-lisp
-    (+ 21 21)  => 42
-    (+ 30 12)  => 42
-    (+ "4" 2) !!> error
-   ,#+end_src
+*** Ready for Help buffers and library overview
+:PROPERTIES:
+:custom_id:          ready-for-help-buffers-and-library-overview
+:END:
+The format is compatible with [[https://flandrew.srht.site/listful/sw-emacs-democratize.html][Democratize]], which can import all your examples and, among other things:
 
-   ,#+name: examples-car
-   ,#+begin_src emacs-lisp
-    (car '(:a 1)) => :a
-    (car) !!> wrong-number-of-arguments
-   ,#+end_src
+1. Insert the examples into the Help (or Helpful) buffer of the specific function the user is looking up.
 
-   ,#+name: examples-h-plist=
-   ,#+begin_src emacs-lisp
-    '(:a 1 :b (:c 3)) P=> '(:b (:c 3) :a 1)
-    '(:a 1 :b 2)      P=> '(:b 2 :a 1)
-    '(:a 1 :b 2)      P=> '(:b 2 :a 1 :a 4)
-   ,#+end_src
-   #+end_src
+2. Show, in a new buffer, an Org tree with all functions for which there are examples, with examples source blocks included in the leaves.
+
+This second one is a "cheat sheet": it gives the user a browsable overview of the library's functions and usage examples — which is great for studying the library.
+
+*** Several equality functions
+:PROPERTIES:
+:custom_id:          several-equality-functions
+:END:
+If only =should-equal= and =should-error= aren't enough for you, Exemplify-ERT offers a list of other pre-defined equality functions you can use.
+
+#+begin_src emacs-lisp :exports code :eval no
+'((   => . equal    )   ; regular equality
+  (Hp==> . h-pr==   )   ; equality for hash tables       ├> Available in
+  ( Hp=> . h-pr=    )   ; equality for hash tables       │  package 'xht
+  ( H==> . h==      )   ; equality for hash tables       │  by the same
+  (  H=> . h=       )   ; equality for hash tables       │  author. They
+  ( H_=> . h_=      )   ; equality for hash tables       │  allow you to
+  ( H~=> . h~=      )   ; equality for hash tables       │  compare objs
+  (  O=> . h-orgtbl=)   ; equality for org table strings │  with same kv
+  (  A=> . h-alist= )   ; equality for association lists │  pairs.
+  (  P=> . h-plist= )   ; equality for property lists    │
+  (  L=> . h-lol=   )   ; equality for lists of lists    │
+  (  T=> . h-tsv=   )   ; equality for TSVs              │
+  (  C=> . h-csv=   )   ; equality for CSVs              │
+  (  S=> . h-ssv=   )   ; equality for SSVs              │
+  (  J=> . h-json=  )   ; equality for JSONs             │
+  (  K=> . h-kvl=   )   ; equality for key–value lines   │
+  (   ~> . exemplify-ert-approx=)) ; equality for floats
+#+end_src
+
+Let's see a couple of usage examples for these operators.
+
+(Nevermind the two test names I use here — see [[#a-note-about-test-names][note about test names]] further below.)
+
+**** Example: plist equality
+:PROPERTIES:
+:custom_id:          example-plist-equality
+:END:
+
+This:
+#+begin_src emacs-lisp :exports code :eval no
+(exemplify-ert are-these-plists-equivalent-p
+  '(:a 1 :b (:c 3))  P=>  '(:b (:c 3) :a 1)
+  '(:a 1 :b 2)       P=>  '(:b 2 :a 1)
+  '(:a 1 :b 2)       P=>  '(:b 2 :a 1 :a 4))
+#+end_src
+
+expands to this:
+#+begin_src emacs-lisp :exports code :eval no
+(ert-deftest are-these-plists-equivalent-p nil
+  (should (h-plist= '(:a 1 :b (:c 3))
+                    '(:b (:c 3) :a 1)))
+  (should (h-plist= '(:a 1 :b 2)
+                    '(:b 2 :a 1)))
+  (should (h-plist= '(:a 1 :b 2)
+                    '(:b 2 :a 1 :a 4))))
+#+end_src
+
+where =h-plist== is a function from [[https://flandrew.srht.site/listful/embracing-emacs-lisp-hash-tables-introducing-xht.html][xht]] that tests the equivalence of plists.
+
+Because, you see:
+#+begin_src emacs-lisp :exports code :eval no
+(plist-get '(:a 1 :b 2)      :a) => 1
+(plist-get '(:b 2 :a 1 :a 4) :a) => 1
+
+(plist-get '(:a 1 :b 2)      :b) => 2
+(plist-get '(:b 2 :a 1 :a 4) :b) => 2
+#+end_src
+
+**** Example: hash table equality
+:PROPERTIES:
+:custom_id:          example-hash-table-equality
+:END:
+
+Since you simply can't test hash table equality with =#'equal=, you may find ~H=>~ (which corresponds to [[https://flandrew.srht.site/listful/embracing-emacs-lisp-hash-tables-introducing-xht.html][xht]]'s function =#'h==) to be particularly useful:
+
+#+begin_src emacs-lisp :exports code :eval no
+(equal #s(hash-table) #s(hash-table)) => nil  ;!!
+
+(h= #s(hash-table) #s(hash-table))    => t
+
+(h= #s(hash-table data (:a 1 :b 2))
+    #s(hash-table data (:a 1 :b 2)))
+=> t
+
+(h= (h-new) #s(hash-table test equal)) => t
+#+end_src
+
+#+begin_src emacs-lisp :exports code :eval no
+(exemplify-ert are-these-hash-tables-equivalent-p
+  #s(hash-table) H=> #s(hash-table)
+  (h* :a 1 :b 2) H=> (h* :a 1 :b 2)
+  (h-new)        H=> #s(hash-table test equal))
+#+end_src
+
+** A note about test names
+:PROPERTIES:
+:custom_id:          a-note-about-test-names
+:END:
+
+OrgReadme-Fy and Democratize need your test to be named after the function it's supposed to be testing. Keep this in mind if you want your Exemplify-ERT tests to integrate with either (or both) of these libraries.
+
+So in spite of the names I used to illustrate the previous examples, this is how you'd usually want to name your tests:
+
+#+begin_src emacs-lisp :exports code :eval no
+(exemplify-ert +
+  (+ 21 21)  => 42
+  (+ 30 12)  => 42
+  (+ "4" 2) !!> error)
+
+(exemplify-ert -uniq
+  (-> "abracadabra" (append nil) -uniq  concat)  => "abrcd"
+  (-uniq '(4 2 1 4 2 2 5 2 4 1 1 4 5 2))         => '(4 2 1 5)
+  (-uniq '(1 1 1 1 1 1))                         => '(1)
+  (-uniq '())                                    => '()
+  (-uniq 42)                                    !!> error)
+
+(exemplify-ert h-new
+  ;;;; Equivalence with native hash table functions
+  (h-new)          H=> (make-hash-table :test 'equal)
+  (h-new nil 'eq)  H=> (make-hash-table :test 'eq)
+  (h-new nil 'eql) H=> (make-hash-table)
+  ;;;; Actual evaluations
+  (h-new)          H=> #s(hash-table test equal)
+  (h-new nil 'eq)  H=> #s(hash-table test eq)
+  (h-new nil 'eql) H=> #s(hash-table))
+#+end_src
+
+** A note about notation
+:PROPERTIES:
+:custom_id:          a-note-about-notation
+:END:
+
+The Emacs Lisp Manual uses this notation:
+
+| Arrow  | Meaning                                  |
+|--------+------------------------------------------|
+| ~⇒~      | final evaluation                         |
+| ~↦~      | macro expansion                          |
+| ~≡~      | two forms that produce identical results |
+| ~⊣~      | printed text                             |
+| ~error→~ | errors                                   |
+
+We can think of the first two as being special cases of the third.
+
+This is the corresponding notation in Exemplify-ERT:
+
+| Arrow | Meaning                                  |
+|-------+------------------------------------------|
+| ~=>~    | two forms that produce identical results |
+| ~!!>~   | errors                                   |
+
+Usually, you will want to show the final evaluation.
+But sometimes you want to exemplify something else.
+Sometimes you want to show that two expressions evaluate to the same value.
+
+The ~=>~ operator represents ~#'equal~, so it offers some flexibility.
+
+These three are valid examples that would pass your tests:
+
+#+begin_src emacs-lisp :exports code :eval no
+(exemplify-ert caddr
+  (caddr '(a b c)) => 'c                          ; final evaluation
+  (caddr '(a b c)) => (car (cdr (cdr '(a b c))))  ; macro expansion
+  (caddr '(a b c)) => (nth 2 '(a b c)))           ; other equivalence
+#+end_src
+
+because the right side of the second and third would also evaluate to ='c= — which evaluates to itself.
 
 ** Is Exemplify-ERT for you?
 :PROPERTIES:
@@ -141,9 +284,9 @@ The idea for this package came from seeing how clean Dash's ERT tests looked, th
 
 I found that interesting. Much later, when writing =xht= (an extensive hash tables library for Emacs), I slightly adapted it so that I could more easily and cleanly write my own ERT tests for it.
 
-It worked quite well. My =xht/dev/examples.el= ended up with more than 9000 lines: I personally wrote more than 1800 such tests for it in this format.
+It worked quite well. My =xht/dev/examples.el= ended up with more than 11000 lines: I personally wrote more than 2300 such tests for it in this format.
 
-I realized that dash-defs.el was doing two different things that were closely related but fundamentally independent:
+I realized that =dash-defs.el= was doing two different things that were closely related but fundamentally independent:
 
 - Providing macros for writing cleaner ERT tests that look like, and double as, examples.
 
@@ -167,14 +310,14 @@ If you use them together for your library, the effect will be that:
 2. Your elisp file will have code (defuns, defvars, defcustoms) plus its documentation.
 3. Your =README.org= will use both this documentation and the examples from =dev/examples.el=.
 
-Expanding the above a bit:
+Expanding the above:
 - The elisp file will be the single source of truth for documentation about the functions and commands. This documentation will be seen in context, either inside (as doc strings) or before (as =orgreadme-fy-describe= strings) the functions' code.
 
 - This very same documentation can be automatically translated to your =README.org=. But here, instead of the functions' code, you'll have examples of usage of the functions, coming straight from your =dev/examples.el= file.
 
 - Your =dev/examples.el= file doubles as ERT tests and examples of usage. Because of the clean syntax they use, these examples are imported to the =README.org= exactly as they are.
 
-- Hierarchical headers in the elisp file (";;;+") will be automatically translated as hierarchical headings for the =Commands= and =Functions= headings of your =README.org=.
+- Hierarchical headers in the elisp file (~;;;+~) will be automatically translated as hierarchical headings for the =Commands= and =Functions= headings of your =README.org=.
 
 - Your =README.org= is generated from a =readme-template.org=. This file has the code blocks that import both the documentation and the examples.
 
@@ -208,14 +351,12 @@ You'll probably do fine with just =equal= or any of those in the =exemplify-ert-
 :custom_id:          an-examples-dot-el-template
 :END:
 
-Just launch =M-x exemplify-ert-make-new= and you don't have to start from scratch, nor fiddle with adapting dash-defs.el. Your examples.el will be created from a template, with some instructions and examples already there.
+Just launch =M-x exemplify-ert-make-new= and you don't have to start from scratch, nor fiddle with adapting =dash-defs.el=. Your =examples.el= will be created from a template, with some instructions and examples already there.
 
 ** Other than that, the format is the same
 :PROPERTIES:
 :custom_id:          other-than-that-the-format-is-the-same
 :END:
-
-Here's how it looks like, if you haven't seen it:
 
 #+begin_src emacs-lisp :exports code :eval no
 (exemplify-ert -uniq
@@ -323,19 +464,18 @@ See also =exemplify-ert-fontify-mode-lighter= and
 [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]].
 
 This is a minor mode.  If called interactively, toggle the
-`Exemplify-Ert-Fontify mode' mode.  If the prefix argument is
-positive, enable the mode, and if it is zero or negative, disable
-the mode.
+`Exemplify-Ert-Fontify mode' mode.  If the prefix argument is positive,
+enable the mode, and if it is zero or negative, disable the mode.
 
-If called from Lisp, toggle the mode if ARG is =toggle=.  Enable
-the mode if ARG is nil, omitted, or is a positive number.
-Disable the mode if ARG is a negative number.
+If called from Lisp, toggle the mode if ARG is =toggle=.  Enable the
+mode if ARG is nil, omitted, or is a positive number.  Disable the mode
+if ARG is a negative number.
 
 To check whether the minor mode is enabled in the current buffer,
-evaluate [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]].
+evaluate the variable [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]].
 
-The mode's hook is called both when the mode is enabled and when
-it is disabled.
+The mode's hook is called both when the mode is enabled and when it is
+disabled.
 
 **** global-exemplify-ert-fontify-mode =(&optional arg)=
 :PROPERTIES:
@@ -344,8 +484,8 @@ it is disabled.
 
 Toggle Exemplify-Ert-Fontify mode in all buffers.
 
-With prefix ARG, enable Global Exemplify-Ert-Fontify mode if ARG is
-positive; otherwise, disable it.
+With prefix ARG, enable Global Exemplify-Ert-Fontify mode if ARG is positive;
+otherwise, disable it.
 
 If called from Lisp, toggle the mode if ARG is =toggle=.
 Enable the mode if ARG is nil, omitted, or is a positive number.
@@ -354,8 +494,8 @@ Disable the mode if ARG is a negative number.
 Exemplify-Ert-Fontify mode is enabled in all buffers where
 =exemplify-ert--turn-on-fontify-mode= would do it.
 
-See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on
-Exemplify-Ert-Fontify mode.
+See [[#exemplify-ert-fontify-mode][exemplify-ert-fontify-mode]] for more information on Exemplify-Ert-Fontify
+mode.
 
 *** See README
 
@@ -396,30 +536,80 @@ See my page [[https://flandrew.srht.site/listful/software.html][Software]] for i
 :PROPERTIES:
 :custom_id:          news
 :END:
-** 0.6.1
+
+** 0.6.3 (unreleased — not yet tagged)
+:PROPERTIES:
+:custom_id:          news-0.6.3
+:END:
+
 *** Changes
+
+**** Improved documentation
+- Note about complementarity provided by Exemplify-Align and Exemplify-Eval.
+- Note about notation (evaluation versus equivalence).
+- Added example of ~H=>~ operator.
+
+** 0.6.2 (untagged)
+:PROPERTIES:
+:custom_id:          news-0.6.2
+:END:
+
+*** Changes
+
+**** Small code and documentation improvements
+
+** 0.6.1
+:PROPERTIES:
+:custom_id:          news-0.6.1
+:END:
+
+*** Changes
+
 **** Obsolescence
+
 ***** Customizable variables
+
 ****** This is now obsolete
 - ~exemplify-ert-enable-fontlock~
   Use [[#global-exemplify-ert-fontify-mode][global-exemplify-ert-fontify-mode]] instead.
+
 ** 0.6.0
+:PROPERTIES:
+:custom_id:          news-0.6.0
+:END:
+
 *** Exemplify-ERT News
 This release brings new commands and new equality operators.
+
 *** New features
+
 **** New commands
+
 ***** [[#exemplify-ert-see-readme][exemplify-ert-see-readme]]
 to open this library's local README.org.
+
 ***** [[#exemplify-ert-see-news][exemplify-ert-see-news]]
 to open README.org, narrow into the News heading, skip to the latest, recenter, and show branches.
+
 **** New equality operators
+
 ***** =K=>= for =h-kvl=, which was missing
+
 **** New in templates
+
 ***** Command to run all tests was added
+
 *** Fixes
+
 **** defgroup's group has been fixed
+
 **** A few fixes in requires
+
 ** 0.5.0
+:PROPERTIES:
+:custom_id:          news-0.5.0
+:END:
+
 *** Minor public release
 
 * License
