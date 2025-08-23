@@ -9,7 +9,7 @@
 ;; Keywords:  maint, tools, lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.6.3-git
+;; Package-Version:  0.6.3
 ;; Package-Requires: ((emacs "25.1") (dash "2.14") (s "1.12") (f "0.20"))
 ;;---------------------------------------------------------------------------
 
