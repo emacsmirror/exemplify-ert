@@ -5,7 +5,7 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2022-03-31
-;; Updated:   2025-08-16
+;; Updated:   2025-08-23
 ;; Keywords:  maint, tools, lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
@@ -36,8 +36,8 @@
 ;; - Write your tests as clean-looking equalities that don't have the noise of
 ;;   shoulds and should-nots — but still use ERT behind the scenes.
 ;;
-;; - If should-equal and should-error aren't enough for you, use a list
-;;   of pre-defined symbols that correspond to pre-defined equality functions.
+;; - If should-equal and should-error aren't enough for you, there's a list of
+;;   other pre-defined equality functions you can use.
 ;;
 ;;
 ;; Exemplify-ERT is independent from, but goes hand in hand with:
@@ -49,6 +49,8 @@
 ;;
 ;; - OrgReadme-fy, in case you wish to export your tests/examples into a
 ;;   nicely-formatted README.org.
+;;
+;; - Democratize, which can make your examples show up in Help buffers.
 ;;
 ;;;; For all the details, please do see the README
 ;;
